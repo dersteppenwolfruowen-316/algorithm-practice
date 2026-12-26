@@ -12,7 +12,3 @@ class Solution:
                     dp[j][k] = (dp[j][k] + dp[j- members][max(0,k-earn)]) % MOD #不选这个工作和选这个工作
                     # max(0,k-earn) 把恰好为k转化为了至少为k,因为超出k也是允许的
         return dp[n][minProfit]
-
-
-
-        

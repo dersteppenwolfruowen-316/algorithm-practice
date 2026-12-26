@@ -18,3 +18,18 @@ class Solution:
             return max(dfs(i - 1), dfs(j - 1) + x * cnt[x])
         
         return dfs(len(a)-1)
+    
+    
+
+## 递推写法
+class Solution:
+    def maximumTotalDamage(self, power: List[int]) -> int:
+        items = sorted(Counter(power).items())
+        f = [0] * (len(items) + 1) # f[i]是1-i之间可以获得的伤害数
+        j = 0
+        for i, (x,c) in enumerate(items):
+            while items[j][0] < x -2:
+                j+= 1
+            f[i+1] = max(f[i], f[j] + x*c)
+        return f[-1]
+
